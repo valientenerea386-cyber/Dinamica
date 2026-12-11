@@ -1,0 +1,19 @@
+Ejercicio 3: Consultas
+
+1) Nombre y nacionalidad de los actores que participaron en películas después del 2006
+SELECT DISTINCT a.nombre, a.apellido, a.pais FROM actores a INNER JOIN actores_por_peliculas ap ON a.id_actor = ap.id_actor INNER JOIN peliculas p ON ap.id_pelicula = p.id_pelicula WHERE p.anio_estreno > 2006;
+
+2) Nombre de las películas y año de estreno en las que participó Hugh Jackman
+SELECT p.nombre_pelicula, p.anio_estreno FROM peliculas p INNER JOIN actores_por_peliculas ap ON p.id_pelicula = ap.id_pelicula INNER JOIN actores a ON ap.id_actor = a.id_actor WHERE a.nombre = 'Hugh' AND a.apellido = 'Jackman';
+
+3) Género de cada película
+SELECT p.nombre_pelicula, g.generFROM peliculas p INNER JOIN generos g ON p.id_genero = g.id_genero;
+
+4) Contar cuántas películas tiene cada género
+SELECT g.genero, COUNT(p.id_pelicula) AS cantidad_peliculas FROM generos g LEFT JOIN peliculas p ON g.id_genero = p.id_genero GROUP BY g.id_genero, g.genero;
+
+5) Películas con más de un actor cargado
+SELECT p.nombre_pelicula, COUNT(ap.id_actor) AS cantidad_actores FROM peliculas p INNER JOIN actores_por_peliculas ap ON p.id_pelicula = ap.id_pelicula GROUP BY p.id_pelicula, p.nombre_pelicula HAVING COUNT(ap.id_actor) > 1;
+
+-- 6) Cuántas películas hizo cada actor
+SELECT a.nombre, a.apellido, COUNT(ap.id_pelicula) AS cantidad_peliculas FROM actores a LEFT JOIN actores_por_peliculas ap ON a.id_actor = ap.id_actor GROUP BY a.id_actor, a.nombre, a.apellido ORDER BY cantidad_peliculas DESC;
